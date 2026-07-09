@@ -1,9 +1,11 @@
 ---
 id: https://w3id.org/sierra-moxon/about-me
 name: about-me
-title: about-me
+title: About Me — Career Profile Data Model
 description: |-
-  This is the project description.
+  A small LinkML schema describing a professional career profile (CV): summary,
+  employment history, education, projects/leadership, publications, talks, and skills.
+  The CV website is generated from data validated against this schema.
 license: Apache-2.0
 see_also:
   - https://sierra-moxon.github.io/about-me
@@ -11,10 +13,7 @@ see_also:
 prefixes:
   about_me: https://w3id.org/sierra-moxon/about-me/
   linkml: https://w3id.org/linkml/
-  biolink: https://w3id.org/biolink/vocab/
   schema: http://schema.org/
-  PATO: http://purl.obolibrary.org/obo/PATO_
-  example: http://www.example.org/rdf#
 default_prefix: about_me
 default_range: string
 
@@ -24,75 +23,354 @@ imports:
 classes:
 
   NamedThing:
+    abstract: true
     description: >-
-      A generic grouping for any identifiable entity
+      A generic grouping for any identifiable entity.
     slots:
-      - id
       - name
       - description
     class_uri: schema:Thing
 
-  Person:
-    is_a: NamedThing
-    description: >-
-      Represents a Person
-    slots:
-      - primary_email
-      - birth_date
-      - age_in_years
-      - vital_status
-    slot_usage:
-      primary_email:
-        pattern: "^\\S+@[\\S+\\.]+\\S+"
-
-  PersonCollection:
+  CV:
     tree_root: true
     description: >-
-      A holder for Person objects
+      The top-level container for a career profile. Holds the profile block and
+      the ordered collections that make up the CV.
     attributes:
-      people:
-        range: Person
+      profile:
+        description: The header block with name, title, tagline, summary, and links.
+        range: Profile
+        required: true
+        inlined: true
+      positions:
+        description: Employment history, most recent first.
+        range: Position
+        multivalued: true
+        inlined_as_list: true
+      leadership:
+        description: Leadership, supervisory, and community-governance roles.
+        range: Leadership
+        multivalued: true
+        inlined_as_list: true
+      grants:
+        description: Grants and funded programs (grantsmanship / PI roles).
+        range: Grant
+        multivalued: true
+        inlined_as_list: true
+      education:
+        description: Degrees and formal training.
+        range: Education
+        multivalued: true
+        inlined_as_list: true
+      projects:
+        description: Key projects and the role held in each.
+        range: Project
+        multivalued: true
+        inlined_as_list: true
+      skill_groups:
+        description: Skills organized by category.
+        range: SkillGroup
+        multivalued: true
+        inlined_as_list: true
+      publications:
+        description: Selected publications (curated highlights).
+        range: Publication
+        multivalued: true
+        inlined_as_list: true
+      teaching:
+        description: Teaching, tutorials, workshops, and courses.
+        range: Teaching
+        multivalued: true
+        inlined_as_list: true
+      talks:
+        description: Selected invited talks and presentations.
+        range: Talk
         multivalued: true
         inlined_as_list: true
 
+  Profile:
+    description: >-
+      The identity and summary shown at the top of the CV, plus professional links.
+    slots:
+      - name
+      - title
+      - tagline
+      - summary
+      - github
+      - orcid
+      - linkedin
+      - mybibliography
+    slot_usage:
+      name:
+        required: true
+      title:
+        required: true
+
+  Position:
+    is_a: NamedThing
+    description: >-
+      A single role held at an organization.
+    slots:
+      - role
+      - organization
+      - location
+      - start_year
+      - end_year
+      - highlights
+    slot_usage:
+      role:
+        required: true
+      organization:
+        required: true
+      start_year:
+        required: true
+
+  Leadership:
+    is_a: NamedThing
+    description: >-
+      A leadership, supervisory, or community-governance role. Uses the inherited
+      name slot for the body or team led, and description for the scope of the role.
+    slots:
+      - role
+      - organization
+      - start_year
+      - end_year
+    slot_usage:
+      role:
+        required: true
+
+  Grant:
+    is_a: NamedThing
+    description: >-
+      A grant or funded program and the role held on it. Uses the inherited name
+      slot for the grant/program title.
+    slots:
+      - role
+      - funder
+      - award_id
+      - start_year
+      - end_year
+      - url
+    slot_usage:
+      name:
+        required: true
+      role:
+        required: true
+
+  Education:
+    is_a: NamedThing
+    description: >-
+      A degree or period of formal training at an institution.
+    slots:
+      - institution
+      - degree
+      - field
+      - year
+    slot_usage:
+      institution:
+        required: true
+
+  Project:
+    is_a: NamedThing
+    description: >-
+      A project or program and the role held in it. Uses the inherited name and
+      description slots for the project name and summary.
+    slots:
+      - role
+      - url
+      - repo
+      - paper
+      - tags
+    slot_usage:
+      name:
+        required: true
+
+  Publication:
+    is_a: NamedThing
+    description: >-
+      A publication. Uses the inherited name slot for the title.
+    slots:
+      - authors
+      - venue
+      - year
+      - doi
+      - author_role
+      - url
+    slot_usage:
+      name:
+        required: true
+        description: The title of the publication.
+
+  Talk:
+    is_a: NamedThing
+    description: >-
+      An invited talk, tutorial, or workshop. Uses the inherited name slot for the title.
+    slots:
+      - venue
+      - year
+      - url
+    slot_usage:
+      name:
+        required: true
+        description: The title of the talk.
+
+  Teaching:
+    is_a: NamedThing
+    description: >-
+      A teaching activity — a tutorial, workshop, course, or lecture. Uses the
+      inherited name slot for the title.
+    slots:
+      - format
+      - venue
+      - year
+      - url
+    slot_usage:
+      name:
+        required: true
+        description: The title of the teaching activity.
+
+  SkillGroup:
+    description: >-
+      A named category of skills.
+    slots:
+      - category
+      - skills
+    slot_usage:
+      category:
+        required: true
+      skills:
+        required: true
+
 slots:
-  id:
-    identifier: true
-    slot_uri: schema:identifier
-    range: uriorcurie
-    description: A unique identifier for a thing
+
+  # shared / NamedThing
   name:
     slot_uri: schema:name
-    description: A human-readable name for a thing
+    description: A human-readable name for a thing.
   description:
     slot_uri: schema:description
-    description: A human-readable description for a thing
-  primary_email:
-    slot_uri: schema:email
-    description: The main email address of a person
-  birth_date:
-    slot_uri: schema:birthDate
-    range: date
-    description: Date on which a person is born
-  age_in_years:
+    description: A human-readable description for a thing.
+
+  # Profile
+  title:
+    description: A professional title, e.g. "Research Software Engineer".
+  tagline:
+    description: A short one-line descriptor shown under the name.
+  summary:
+    description: A brief professional summary paragraph.
+  github:
+    description: URL of a GitHub profile.
+    range: uri
+  orcid:
+    description: URL of an ORCID record.
+    range: uri
+  linkedin:
+    description: URL of a LinkedIn profile.
+    range: uri
+  mybibliography:
+    description: URL of a public bibliography (e.g. NCBI My Bibliography).
+    range: uri
+
+  # Position
+  role:
+    description: The role or job title held.
+  organization:
+    description: The employing or hosting organization.
+  location:
+    description: City/State (or "Remote") for a position.
+  start_year:
+    description: The year a role or activity began.
     range: integer
-    description: Number of years since birth
-  vital_status:
-    range: PersonStatus
-    description: living or dead status
+  end_year:
+    description: The year a role ended; omit for an ongoing ("present") role.
+    range: integer
+  highlights:
+    description: Notable accomplishments or responsibilities.
+    multivalued: true
+    inlined_as_list: true
+
+  # Education
+  institution:
+    description: The school or institution attended.
+  degree:
+    description: The degree earned, e.g. "BA"; omit for non-degree study.
+  field:
+    description: The field of study.
+  year:
+    description: The year associated with an entry.
+    range: integer
+
+  # Project
+  url:
+    description: A relevant URL for a thing (e.g. a project homepage).
+    range: uri
+  repo:
+    description: >-
+      URL of a source-code repository (e.g. GitHub) that evidences the work and
+      leadership on a project.
+    range: uri
+  paper:
+    description: >-
+      URL (typically a DOI) of a publication that describes or validates the work
+      on a project.
+    range: uri
+  tags:
+    description: Short keyword tags.
+    multivalued: true
+    inlined_as_list: true
+
+  # Grant
+  funder:
+    description: The funding agency or program (e.g. "NIH", "DOE/BER").
+  award_id:
+    description: The award or grant number, if public.
+
+  # Teaching
+  format:
+    description: The kind of teaching activity.
+    range: TeachingFormat
+
+  # Publication
+  authors:
+    description: The author list, as a display string.
+  venue:
+    description: The journal, conference, or venue.
+  doi:
+    description: The DOI (bare identifier or URL).
+  author_role:
+    description: The contributing author role on a publication.
+    range: AuthorRole
+
+  # SkillGroup
+  category:
+    description: The name of a skill category.
+  skills:
+    description: Individual skills within a category.
+    multivalued: true
+    inlined_as_list: true
 
 enums:
-  PersonStatus:
-    description:
-      The vital status of a person
+
+  AuthorRole:
+    description: The nature of an author's contribution to a publication.
     permissible_values:
-      ALIVE:
-        description: the person is living
-        meaning: PATO:0001421
-      DEAD:
-        description: the person is deceased
-        meaning: PATO:0001422
-      UNKNOWN:
-        description: the vital status is not known
-        todos:
-          - map this to an ontology
+      FIRST_AUTHOR:
+        description: First (lead) author.
+      CO_LEAD:
+        description: Co-lead / co-first author.
+      CO_AUTHOR:
+        description: Contributing co-author.
+      CONSORTIUM:
+        description: Author as part of a named consortium.
+
+  TeachingFormat:
+    description: The kind of teaching activity.
+    permissible_values:
+      TUTORIAL:
+        description: A hands-on tutorial.
+      WORKSHOP:
+        description: A workshop or training session.
+      COURSE:
+        description: A multi-session course.
+      LECTURE:
+        description: An invited or guest lecture.

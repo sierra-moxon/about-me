@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "about_me"
-description = "This is the project description."
+description = "Career profile (CV) data model and website for Sierra Moxon."
 authors = [
   {name = "Sierra Moxon", email = "sierra.taylor@gmail.com"},
 ]
@@ -21,6 +21,8 @@ dependencies = [
 [dependency-groups]
 dev = [
     "linkml>=1.9.3",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
     "mkdocs-material>=8.2.8",
     "mkdocs-mermaid2-plugin>=1.1.1",
     "mkdocs-pymdownx-material-extras>=2.5.6",

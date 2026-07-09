@@ -8,7 +8,7 @@
 # - just works fine with quoted variables of dot-env files like this one
 LINKML_SCHEMA_NAME="about_me"
 LINKML_SCHEMA_AUTHOR="Sierra Moxon <sierra.taylor@gmail.com>"
-LINKML_SCHEMA_DESCRIPTION="This is the project description."
+LINKML_SCHEMA_DESCRIPTION="Career profile (CV) data model and website for Sierra Moxon."
 LINKML_SCHEMA_SOURCE_DIR="src/about_me/schema"
 
 ###### linkml generator variables, used by justfile

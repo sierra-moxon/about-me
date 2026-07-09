@@ -1,17 +1,28 @@
 ---
-site_name: "about-me"
+site_name: "Sierra Moxon"
 theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
   icon:
-    logo: material/book-open-page-variant
-  # palette:
-  #  scheme: slate
-  #  primary: cyan
+    logo: material/card-account-details-outline
+  # Light/dark palette with a toggle (https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/)
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - content.tabs.link
-    - header.autohide      # maximum screen space during scrolling
-    - navigation.expand    # optimize user experience
     - navigation.instant   # optimize user experience
     - navigation.instant.progress
     - navigation.tracking  # update address bar
@@ -19,7 +30,8 @@ theme:
     - content.code.copy    # enable copy to clipboard
 
 # extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
-extra_css: []
+extra_css:
+  - stylesheets/cv.css
 extra_javascript: []
 
 plugins:
@@ -61,7 +73,7 @@ watch:
 
 nav:
   - Home: index.md
-  - Schema: elements/index.md
+  - Data model: elements/index.md
   - About: about.md
 
 exclude_docs: |

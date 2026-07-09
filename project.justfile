@@ -3,3 +3,8 @@
 # Overriding recipes from the root justfile by adding a recipe with the same
 # name in this file is not possible until a known issue in just is fixed,
 # https://github.com/casey/just/issues/2540
+
+# Generate the CV home page (docs/index.md) from validated YAML content.
+[group('model development')]
+gen-cv:
+    uv run python scripts/generate_cv.py
