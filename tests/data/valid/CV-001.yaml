@@ -1,0 +1,317 @@
+# =============================================================================
+# Sierra Moxon — career profile (CV) content.
+#
+# This is the single source of truth for the CV website. Edit this file to
+# update the site, then commit + push to `main` (the deploy action rebuilds and
+# validates it against ../../../src/about_me/schema/about_me.yaml).
+#
+# Validate locally with:  just gen-cv && just test
+# =============================================================================
+
+profile:
+  name: Sierra Moxon
+  title: Research Software Engineer & Data Modeling Lead
+  tagline: Durable data models, agentic AI tooling, and the open-source teams behind them.
+  summary: >-
+    Research software engineer with 25+ years in biomedical data modeling and software
+    development, now focused on applied AI. I build agentic coding frameworks, LLM
+    orchestration, and schema-grounded AI tools that turn subject-matter expertise into
+    durable, validated data models and the software that makes them usable — spanning
+    ontologies, knowledge graphs, ETL pipelines, and LLM agents. As a technical lead,
+    principal investigator, and community builder, I lead cross-institutional teams and
+    open-source communities of hundreds, bringing collaborators to consensus on shared
+    standards, and I teach the tools I build through tutorials and workshops.
+  github: https://github.com/sierra-moxon
+  orcid: https://orcid.org/0000-0002-8719-7760
+  linkedin: https://www.linkedin.com/in/REPLACE-ME
+  mybibliography: https://www.ncbi.nlm.nih.gov/myncbi/sierra.moxon.1/bibliography/public/
+
+positions:
+  - role: Staff Software Engineer
+    organization: Lawrence Berkeley National Laboratory
+    location: Berkeley, CA
+    start_year: 2021
+    description: Biosystems Data Science, in the Mungall group.
+    highlights:
+      - Technical lead for LinkML, an open, extensible data-modeling framework used across the biomedical spectrum.
+      - Lead the Biolink Model and serve as technical lead of the NCATS Translator Standards Committee and Data-Ingestion & Coordination Working Group.
+      - Data-modeling lead for the DOE BRIDGE data-lakehouse effort, harmonizing data across Berkeley Lab facilities.
+      - Data modeler and software engineer for the DOE National Microbiome Data Collaborative (NMDC).
+      - Lead data modeler for the NIEHS environmental-health data-standards program (exposure-to-outcome continuum).
+      - Staff software engineer for the Gene Ontology.
+  - role: Software Engineer (Contractor)
+    organization: InSilico
+    location: Eugene, OR
+    start_year: 2016
+    end_year: 2017
+  - role: Data Architect & Software Developer
+    organization: Zebrafish Information Network (ZFIN) & Alliance of Genome Resources, University of Oregon
+    location: Eugene, OR
+    start_year: 2003
+    end_year: 2021
+    highlights:
+      - Data Infrastructure/Harmonization lead for the Alliance of Genome Resources, unifying data from the major model-organism resources into a single store.
+      - Data architect for the Zebrafish Information Network (ZFIN).
+  - role: Database Developer
+    organization: Exelixis Plant Sciences
+    location: Portland, OR
+    start_year: 2001
+    end_year: 2003
+  - role: Research Assistant
+    organization: Agritope Crop Sciences
+    location: Portland, OR
+    start_year: 1999
+    end_year: 2001
+
+leadership:
+  - name: LinkML open-source community
+    role: Technical lead
+    description: >-
+      Set technical direction and mentor a contributor community of 80+ developers and an
+      audience of 800+ across dozens of institutions.
+    organization: LinkML
+    start_year: 2019
+  - name: NCATS Translator Standards Committee
+    role: Technical lead
+    description: >-
+      Chair standards decisions and drive consensus on data exchange formats across the
+      Translator consortium.
+    organization: NCATS Biomedical Data Translator
+    start_year: 2020
+  - name: Translator Data-Ingestion & Coordination Working Group
+    role: Lead
+    description: Coordinate ingest standards and tooling across 300+ data sources.
+    organization: NCATS Biomedical Data Translator
+    start_year: 2022
+  - name: Biolink Model
+    role: Lead
+    description: Lead the modeling team and release process for the Biolink Model standard.
+    organization: NCATS / Monarch Initiative
+    start_year: 2019
+  - name: Environmental-health data standards (SOMA)
+    role: Lead data modeler
+    description: Lead the data-modeling effort and coordinate producer working groups.
+    organization: NIEHS
+    start_year: 2023
+  - name: DOE BRIDGE / BERTRON data harmonization
+    role: Data-modeling lead
+    description: Lead cross-facility data-model harmonization across DOE/BER facilities.
+    organization: DOE / BER
+    start_year: 2023
+  - name: Data infrastructure & harmonization
+    role: Harmonization lead
+    description: >-
+      Led unification of data from the major model-organism resources into a single store
+      and supervised engineering staff.
+    organization: Alliance of Genome Resources
+    start_year: 2016
+    end_year: 2021
+
+grants:
+  # Confirm PI vs. co-I roles and add award numbers (award_id) where public.
+  - name: "LinkML: a framework for FAIR, computable data models"
+    role: Principal Investigator
+    funder: NIH / NHGRI
+    start_year: 2022
+  - name: NCATS Biomedical Data Translator
+    role: Co-Investigator / standards lead
+    funder: NIH / NCATS
+    start_year: 2020
+  - name: National Microbiome Data Collaborative (NMDC)
+    role: Named personnel — data modeling
+    funder: DOE / BER
+    start_year: 2021
+  - name: NIEHS environmental-health data standards
+    role: Named personnel — lead data modeler
+    funder: NIH / NIEHS
+    start_year: 2023
+
+education:
+  - institution: Whitman College
+    degree: BA
+    field: Environmental Science & Biology
+    year: 1999
+  - institution: University of Oregon
+    field: Computer Science
+    year: 2016
+
+projects:
+  - name: LinkML
+    role: Technical lead
+    description: >-
+      Open, extensible framework for modeling, validating, and distributing interoperable
+      data. Lead a community of 80+ developers and an audience of 800+.
+    url: https://linkml.io
+    repo: https://github.com/linkml/linkml
+    paper: https://doi.org/10.1093/gigascience/giaf152
+    tags: [data modeling, open source, community]
+  - name: Biolink Model
+    role: Lead
+    description: >-
+      High-level standard for typing entities and relationships in biomedical knowledge
+      graphs; a core part of the NCATS Translator infrastructure.
+    url: https://biolink.github.io/biolink-model
+    repo: https://github.com/biolink/biolink-model
+    paper: https://doi.org/10.1111/cts.13302
+    tags: [knowledge graphs, standards, ontologies]
+  - name: NCATS Biomedical Data Translator
+    role: Standards & data-ingest lead
+    description: >-
+      Drove consensus on KGX JSON-Lines as the community exchange format and built the
+      translator-ingests ETL pipeline and validation framework across 300+ data sources.
+    repo: https://github.com/NCATSTranslator/translator-ingests
+    paper: https://doi.org/10.1111/cts.70284
+    # TODO: add a public Translator homepage as `url` if you want one (e.g. an ncats.nih.gov page).
+    tags: [ETL, knowledge graphs, validation]
+  - name: DOE BRIDGE / BERTRON
+    role: Data-modeling lead
+    description: >-
+      Federated data-harmonization across BER facilities (NMDC, LAMBDA, DB-FORGE, KBase,
+      JGI), delivering a modular lakehouse schema.
+    # TODO: paste the BERTRON / BRIDGE GitHub repo URL here as `repo:` to evidence the work.
+    # repo: https://github.com/ORG/REPO
+    tags: [data harmonization, lakehouse]
+  - name: National Microbiome Data Collaborative (NMDC)
+    role: Data modeler & software engineer
+    description: >-
+      Evolve the NMDC data model and supporting software (ontology-loader, schema-migration
+      tooling) and contribute to the Microbiome Data Lakehouse.
+    url: https://microbiomedata.org
+    repo: https://github.com/microbiomedata/nmdc-schema
+    tags: [microbiome, data modeling]
+  - name: NIEHS Environmental Health Data Standards (SOMA)
+    role: Lead data modeler
+    description: >-
+      Schemas linking siloed environmental-health data producers across the
+      exposure-to-outcome (AOP/AEP, exposome) continuum.
+    # TODO: paste the SOMA schema GitHub repo URL here as `repo:` to evidence the work.
+    # repo: https://github.com/ORG/REPO
+    tags: [environmental health, standards]
+  - name: Goldsmith
+    role: Creator
+    description: >-
+      An agentic framework of small, customized LLM-assisted tools for scientific curators
+      and developers — inspired by the precision craft of goldsmithing. Encodes expert
+      workflows as reusable agent "skills".
+    repo: https://github.com/sierra-moxon/goldsmith
+    tags: [AI/LLM, agents, agentic coding]
+  - name: AI / agent tooling for Translator
+    role: Designer & developer
+    description: >-
+      Schema-first MCP tool registry and the Translator Component Toolkit — an agent-facing
+      SDK with a uniform output contract, on Vertex AI / GCP with LLM orchestration and
+      spend monitoring.
+    repo: https://github.com/NCATSTranslator/Translator_component_toolkit
+    tags: [AI/LLM, agents, MCP]
+  - name: NMDC AI Metadata Suggestor
+    role: Developer
+    description: >-
+      LLM-powered metadata suggestion tool for the NMDC submission portal — multi-provider
+      LLM orchestration (Vertex AI / Gemini, PNNL, CBORG) with schema-grounded, structured
+      (Pydantic) outputs.
+    repo: https://github.com/microbiomedata/nmdc-metadata-suggestor-ai-tool
+    tags: [AI/LLM, curation, microbiome]
+  - name: OntoGPT & DisMech
+    role: Contributor
+    description: >-
+      Contributor to OntoGPT (LLM + ontology-grounded structured extraction, incl. SPIRES)
+      and to DisMech, a Disease Mechanisms KB built with agentic (Claude Code) curation
+      workflows.
+    repo: https://github.com/monarch-initiative/ontogpt
+    tags: [AI/LLM, ontologies, knowledge extraction]
+
+publications:
+  - name: "LinkML: an open data modeling framework"
+    authors: "Moxon SAT, Solbrig H, Harris NL, et al."
+    venue: GigaScience
+    year: 2026
+    doi: 10.1093/gigascience/giaf152
+    author_role: FIRST_AUTHOR
+    url: https://doi.org/10.1093/gigascience/giaf152
+  - name: "Biolink Model: A universal schema for knowledge graphs in clinical, biomedical, and translational science"
+    authors: "Unni DR, Moxon SAT, et al., The Biomedical Data Translator Consortium"
+    venue: Clinical and Translational Science
+    year: 2022
+    doi: 10.1111/cts.13302
+    author_role: CO_LEAD
+    url: https://doi.org/10.1111/cts.13302
+  - name: "Announcing the Biomedical Data Translator: Initial Public Release"
+    authors: "Fecho K, Glusman G, Baranzini SE, … Moxon SAT, et al."
+    venue: Clinical and Translational Science
+    year: 2025
+    doi: 10.1111/cts.70284
+    author_role: CO_AUTHOR
+    url: https://doi.org/10.1111/cts.70284
+  - name: "Mondo: integrating disease terminology across communities"
+    authors: "Vasilevsky NA, Toro S, Matentzoglu N, … Moxon SAT, et al."
+    venue: Genetics
+    year: 2026
+    doi: 10.1093/genetics/iyaf215
+    author_role: CO_AUTHOR
+    url: https://doi.org/10.1093/genetics/iyaf215
+  - name: "The Gene Ontology knowledgebase in 2026"
+    authors: "Gene Ontology Consortium"
+    venue: Nucleic Acids Research
+    year: 2026
+    doi: 10.1093/nar/gkaf1292
+    author_role: CONSORTIUM
+    url: https://doi.org/10.1093/nar/gkaf1292
+
+teaching:
+  - name: "LinkML tutorial"
+    format: TUTORIAL
+    venue: ICBO (International Conference on Biomedical Ontology)
+    year: 2025
+    url: https://www.youtube.com/watch?v=ijCXDGO-NTU
+  - name: "LinkML for BINA-AIMM"
+    format: WORKSHOP
+    venue: BINA-AIMM technical implementation & user group
+    year: 2025
+    url: https://www.youtube.com/watch?v=NJcd8b5BP50
+  - name: "Building agentic AI & MCP tooling"
+    format: WORKSHOP
+    venue: TAIGR (Translator AI Guidance & Resources)
+    year: 2025
+  - name: "Modeling data with LinkML"
+    format: TUTORIAL
+    venue: NMDC & community user groups
+    year: 2025
+
+talks:
+  - name: "Agentic AI & MCP tooling for Translator"
+    venue: TAIGR
+    year: 2025
+  - name: "MIxS / units"
+    venue: Genomic Standards Consortium (GSC)
+    year: 2025
+  - name: "The SOMA environmental-health schema"
+    venue: NIEHS steering committee & user groups
+    year: 2025
+  - name: "Biolink / LinkML for biomedical data"
+    venue: NLM, NCBI, ClinVar & the NIH directorate
+    year: 2025
+
+skill_groups:
+  - category: AI / LLM & agents
+    skills:
+      - agentic coding frameworks
+      - LLM orchestration
+      - MCP tool registries & servers
+      - schema-grounded structured extraction
+      - multi-provider LLMs (Vertex AI / Gemini, Anthropic, LiteLLM)
+      - LLM-assisted curation
+      - Claude Code agent workflows
+  - category: Data modeling & ontologies
+    skills: [LinkML, Biolink Model, OWL / OBO ontologies, schema design, data harmonization]
+  - category: Software engineering
+    skills: [Python, ETL & data pipelines, test-driven development, CI/CD, uv, code review]
+  - category: Knowledge graphs
+    skills: [KGX, Translator, graph ingest & validation, semantic standards]
+  - category: Leadership & teaching
+    skills:
+      - open-source community building
+      - principal investigator / grantsmanship
+      - supervision & mentoring
+      - cross-institutional coordination
+      - standards consensus
+      - tutorials & workshops

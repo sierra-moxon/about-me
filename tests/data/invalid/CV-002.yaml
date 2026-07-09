@@ -1,0 +1,8 @@
+# A deliberately INVALID CV used to prove the validation gate works.
+# Violations: profile is missing the required `title`; the position is missing the
+# required `role`; and `start_year` is a string rather than an integer.
+profile:
+  name: Sierra Moxon
+positions:
+  - organization: Lawrence Berkeley National Laboratory
+    start_year: "twenty twenty-one"

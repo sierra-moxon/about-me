@@ -1,0 +1,1373 @@
+name: about-me
+description: 'A small LinkML schema describing a professional career profile (CV):
+  summary,
+
+  employment history, education, projects/leadership, publications, talks, and skills.
+
+  The CV website is generated from data validated against this schema.'
+title: "About Me \u2014 Career Profile Data Model"
+see_also:
+- https://sierra-moxon.github.io/about-me
+id: https://w3id.org/sierra-moxon/about-me
+imports:
+- linkml:types
+license: Apache-2.0
+prefixes:
+  about_me:
+    prefix_prefix: about_me
+    prefix_reference: https://w3id.org/sierra-moxon/about-me/
+  linkml:
+    prefix_prefix: linkml
+    prefix_reference: https://w3id.org/linkml/
+  schema:
+    prefix_prefix: schema
+    prefix_reference: http://schema.org/
+default_prefix: about_me
+default_range: string
+types:
+  string:
+    name: string
+    definition_uri: https://w3id.org/linkml/String
+    description: A character string
+    notes:
+    - In RDF serializations, a slot with range of string is treated as a literal or
+      type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced
+      with the lower case "string".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Text
+    base: str
+    uri: xsd:string
+  integer:
+    name: integer
+    definition_uri: https://w3id.org/linkml/Integer
+    description: An integer
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "integer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Integer
+    base: int
+    uri: xsd:integer
+  boolean:
+    name: boolean
+    definition_uri: https://w3id.org/linkml/Boolean
+    description: A binary (true or false) value
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "boolean".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Boolean
+    base: Bool
+    uri: xsd:boolean
+    repr: bool
+  float:
+    name: float
+    definition_uri: https://w3id.org/linkml/Float
+    description: A real number that conforms to the xsd:float specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "float".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:float
+  double:
+    name: double
+    definition_uri: https://w3id.org/linkml/Double
+    description: A real number that conforms to the xsd:double specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "double".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:double
+  decimal:
+    name: decimal
+    definition_uri: https://w3id.org/linkml/Decimal
+    description: A real number with arbitrary precision that conforms to the xsd:decimal
+      specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "decimal".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    broad_mappings:
+    - schema:Number
+    base: Decimal
+    uri: xsd:decimal
+  time:
+    name: time
+    definition_uri: https://w3id.org/linkml/Time
+    description: A time object represents a (local) time of day, independent of any
+      particular day
+    notes:
+    - URI is dateTime because OWL reasoners do not work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "time".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Time
+    base: XSDTime
+    uri: xsd:time
+    repr: str
+  date:
+    name: date
+    definition_uri: https://w3id.org/linkml/Date
+    description: a date (year, month and day) in an idealized calendar
+    notes:
+    - URI is dateTime because OWL reasoners don't work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Date
+    base: XSDDate
+    uri: xsd:date
+    repr: str
+  datetime:
+    name: datetime
+    definition_uri: https://w3id.org/linkml/Datetime
+    description: The combination of a date and time
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:DateTime
+    base: XSDDateTime
+    uri: xsd:dateTime
+    repr: str
+  date_or_datetime:
+    name: date_or_datetime
+    definition_uri: https://w3id.org/linkml/DateOrDatetime
+    description: Either a date or a datetime
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date_or_datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: linkml:DateOrDatetime
+    repr: str
+  uriorcurie:
+    name: uriorcurie
+    definition_uri: https://w3id.org/linkml/Uriorcurie
+    description: a URI or a CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uriorcurie".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: URIorCURIE
+    uri: xsd:anyURI
+    repr: str
+  curie:
+    name: curie
+    definition_uri: https://w3id.org/linkml/Curie
+    conforms_to: https://www.w3.org/TR/curie/
+    description: a compact URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "curie".
+    comments:
+    - in RDF serializations this MUST be expanded to a URI
+    - in non-RDF serializations MAY be serialized as the compact representation
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: Curie
+    uri: xsd:string
+    repr: str
+  uri:
+    name: uri
+    definition_uri: https://w3id.org/linkml/Uri
+    conforms_to: https://www.ietf.org/rfc/rfc3987.txt
+    description: a complete URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uri".
+    comments:
+    - in RDF serializations a slot with range of uri is treated as a literal or type
+      xsd:anyURI unless it is an identifier or a reference to an identifier, in which
+      case it is translated directly to a node
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:URL
+    base: URI
+    uri: xsd:anyURI
+    repr: str
+  ncname:
+    name: ncname
+    definition_uri: https://w3id.org/linkml/Ncname
+    description: Prefix part of CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "ncname".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NCName
+    uri: xsd:string
+    repr: str
+  objectidentifier:
+    name: objectidentifier
+    definition_uri: https://w3id.org/linkml/Objectidentifier
+    description: A URI or CURIE that represents an object in the model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "objectidentifier".
+    comments:
+    - Used for inheritance and type checking
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: ElementIdentifier
+    uri: shex:iri
+    repr: str
+  nodeidentifier:
+    name: nodeidentifier
+    definition_uri: https://w3id.org/linkml/Nodeidentifier
+    description: A URI, CURIE or BNODE that represents a node in a model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "nodeidentifier".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NodeIdentifier
+    uri: shex:nonLiteral
+    repr: str
+  jsonpointer:
+    name: jsonpointer
+    definition_uri: https://w3id.org/linkml/Jsonpointer
+    conforms_to: https://datatracker.ietf.org/doc/html/rfc6901
+    description: A string encoding a JSON Pointer. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to a valid object within the current
+      instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpointer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  jsonpath:
+    name: jsonpath
+    definition_uri: https://w3id.org/linkml/Jsonpath
+    conforms_to: https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html
+    description: A string encoding a JSON Path. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to zero or more valid objects within
+      the current instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  sparqlpath:
+    name: sparqlpath
+    definition_uri: https://w3id.org/linkml/Sparqlpath
+    conforms_to: https://www.w3.org/TR/sparql11-query/#propertypaths
+    description: A string encoding a SPARQL Property Path. The value of the string
+      MUST conform to SPARQL syntax and SHOULD dereference to zero or more valid objects
+      within the current instance document when encoded as RDF.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "sparqlpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+enums:
+  AuthorRole:
+    name: AuthorRole
+    definition_uri: https://w3id.org/sierra-moxon/about-me/AuthorRole
+    description: The nature of an author's contribution to a publication.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    permissible_values:
+      FIRST_AUTHOR:
+        text: FIRST_AUTHOR
+        description: First (lead) author.
+      CO_LEAD:
+        text: CO_LEAD
+        description: Co-lead / co-first author.
+      CO_AUTHOR:
+        text: CO_AUTHOR
+        description: Contributing co-author.
+      CONSORTIUM:
+        text: CONSORTIUM
+        description: Author as part of a named consortium.
+  TeachingFormat:
+    name: TeachingFormat
+    definition_uri: https://w3id.org/sierra-moxon/about-me/TeachingFormat
+    description: The kind of teaching activity.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    permissible_values:
+      TUTORIAL:
+        text: TUTORIAL
+        description: A hands-on tutorial.
+      WORKSHOP:
+        text: WORKSHOP
+        description: A workshop or training session.
+      COURSE:
+        text: COURSE
+        description: A multi-session course.
+      LECTURE:
+        text: LECTURE
+        description: An invited or guest lecture.
+slots:
+  name:
+    name: name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: A human-readable name for a thing.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    slot_uri: schema:name
+    owner: Profile
+    domain_of:
+    - NamedThing
+    - Profile
+    range: string
+  description:
+    name: description
+    definition_uri: https://w3id.org/sierra-moxon/about-me/description
+    description: A human-readable description for a thing.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:description
+    slot_uri: schema:description
+    owner: NamedThing
+    domain_of:
+    - NamedThing
+    range: string
+  title:
+    name: title
+    definition_uri: https://w3id.org/sierra-moxon/about-me/title
+    description: A professional title, e.g. "Research Software Engineer".
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:title
+    owner: Profile
+    domain_of:
+    - Profile
+    range: string
+  tagline:
+    name: tagline
+    definition_uri: https://w3id.org/sierra-moxon/about-me/tagline
+    description: A short one-line descriptor shown under the name.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:tagline
+    owner: Profile
+    domain_of:
+    - Profile
+    range: string
+  summary:
+    name: summary
+    definition_uri: https://w3id.org/sierra-moxon/about-me/summary
+    description: A brief professional summary paragraph.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:summary
+    owner: Profile
+    domain_of:
+    - Profile
+    range: string
+  github:
+    name: github
+    definition_uri: https://w3id.org/sierra-moxon/about-me/github
+    description: URL of a GitHub profile.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:github
+    owner: Profile
+    domain_of:
+    - Profile
+    range: uri
+  orcid:
+    name: orcid
+    definition_uri: https://w3id.org/sierra-moxon/about-me/orcid
+    description: URL of an ORCID record.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:orcid
+    owner: Profile
+    domain_of:
+    - Profile
+    range: uri
+  linkedin:
+    name: linkedin
+    definition_uri: https://w3id.org/sierra-moxon/about-me/linkedin
+    description: URL of a LinkedIn profile.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:linkedin
+    owner: Profile
+    domain_of:
+    - Profile
+    range: uri
+  mybibliography:
+    name: mybibliography
+    definition_uri: https://w3id.org/sierra-moxon/about-me/mybibliography
+    description: URL of a public bibliography (e.g. NCBI My Bibliography).
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:mybibliography
+    owner: Profile
+    domain_of:
+    - Profile
+    range: uri
+  role:
+    name: role
+    definition_uri: https://w3id.org/sierra-moxon/about-me/role
+    description: The role or job title held.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:role
+    owner: Project
+    domain_of:
+    - Position
+    - Leadership
+    - Grant
+    - Project
+    range: string
+  organization:
+    name: organization
+    definition_uri: https://w3id.org/sierra-moxon/about-me/organization
+    description: The employing or hosting organization.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:organization
+    owner: Leadership
+    domain_of:
+    - Position
+    - Leadership
+    range: string
+  location:
+    name: location
+    definition_uri: https://w3id.org/sierra-moxon/about-me/location
+    description: City/State (or "Remote") for a position.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:location
+    owner: Position
+    domain_of:
+    - Position
+    range: string
+  start_year:
+    name: start_year
+    definition_uri: https://w3id.org/sierra-moxon/about-me/start_year
+    description: The year a role or activity began.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:start_year
+    owner: Grant
+    domain_of:
+    - Position
+    - Leadership
+    - Grant
+    range: integer
+  end_year:
+    name: end_year
+    definition_uri: https://w3id.org/sierra-moxon/about-me/end_year
+    description: The year a role ended; omit for an ongoing ("present") role.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:end_year
+    owner: Grant
+    domain_of:
+    - Position
+    - Leadership
+    - Grant
+    range: integer
+  highlights:
+    name: highlights
+    definition_uri: https://w3id.org/sierra-moxon/about-me/highlights
+    description: Notable accomplishments or responsibilities.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:highlights
+    owner: Position
+    domain_of:
+    - Position
+    range: string
+    multivalued: true
+    inlined_as_list: true
+  institution:
+    name: institution
+    definition_uri: https://w3id.org/sierra-moxon/about-me/institution
+    description: The school or institution attended.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:institution
+    owner: Education
+    domain_of:
+    - Education
+    range: string
+  degree:
+    name: degree
+    definition_uri: https://w3id.org/sierra-moxon/about-me/degree
+    description: The degree earned, e.g. "BA"; omit for non-degree study.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:degree
+    owner: Education
+    domain_of:
+    - Education
+    range: string
+  field:
+    name: field
+    definition_uri: https://w3id.org/sierra-moxon/about-me/field
+    description: The field of study.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:field
+    owner: Education
+    domain_of:
+    - Education
+    range: string
+  year:
+    name: year
+    definition_uri: https://w3id.org/sierra-moxon/about-me/year
+    description: The year associated with an entry.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:year
+    owner: Teaching
+    domain_of:
+    - Education
+    - Publication
+    - Talk
+    - Teaching
+    range: integer
+  url:
+    name: url
+    definition_uri: https://w3id.org/sierra-moxon/about-me/url
+    description: A relevant URL for a thing (e.g. a project homepage).
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:url
+    owner: Teaching
+    domain_of:
+    - Grant
+    - Project
+    - Publication
+    - Talk
+    - Teaching
+    range: uri
+  repo:
+    name: repo
+    definition_uri: https://w3id.org/sierra-moxon/about-me/repo
+    description: URL of a source-code repository (e.g. GitHub) that evidences the
+      work and leadership on a project.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:repo
+    owner: Project
+    domain_of:
+    - Project
+    range: uri
+  paper:
+    name: paper
+    definition_uri: https://w3id.org/sierra-moxon/about-me/paper
+    description: URL (typically a DOI) of a publication that describes or validates
+      the work on a project.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:paper
+    owner: Project
+    domain_of:
+    - Project
+    range: uri
+  tags:
+    name: tags
+    definition_uri: https://w3id.org/sierra-moxon/about-me/tags
+    description: Short keyword tags.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:tags
+    owner: Project
+    domain_of:
+    - Project
+    range: string
+    multivalued: true
+    inlined_as_list: true
+  funder:
+    name: funder
+    definition_uri: https://w3id.org/sierra-moxon/about-me/funder
+    description: The funding agency or program (e.g. "NIH", "DOE/BER").
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:funder
+    owner: Grant
+    domain_of:
+    - Grant
+    range: string
+  award_id:
+    name: award_id
+    definition_uri: https://w3id.org/sierra-moxon/about-me/award_id
+    description: The award or grant number, if public.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:award_id
+    owner: Grant
+    domain_of:
+    - Grant
+    range: string
+  format:
+    name: format
+    definition_uri: https://w3id.org/sierra-moxon/about-me/format
+    description: The kind of teaching activity.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:format
+    owner: Teaching
+    domain_of:
+    - Teaching
+    range: TeachingFormat
+  authors:
+    name: authors
+    definition_uri: https://w3id.org/sierra-moxon/about-me/authors
+    description: The author list, as a display string.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:authors
+    owner: Publication
+    domain_of:
+    - Publication
+    range: string
+  venue:
+    name: venue
+    definition_uri: https://w3id.org/sierra-moxon/about-me/venue
+    description: The journal, conference, or venue.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:venue
+    owner: Teaching
+    domain_of:
+    - Publication
+    - Talk
+    - Teaching
+    range: string
+  doi:
+    name: doi
+    definition_uri: https://w3id.org/sierra-moxon/about-me/doi
+    description: The DOI (bare identifier or URL).
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:doi
+    owner: Publication
+    domain_of:
+    - Publication
+    range: string
+  author_role:
+    name: author_role
+    definition_uri: https://w3id.org/sierra-moxon/about-me/author_role
+    description: The contributing author role on a publication.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:author_role
+    owner: Publication
+    domain_of:
+    - Publication
+    range: AuthorRole
+  category:
+    name: category
+    definition_uri: https://w3id.org/sierra-moxon/about-me/category
+    description: The name of a skill category.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:category
+    owner: SkillGroup
+    domain_of:
+    - SkillGroup
+    range: string
+  skills:
+    name: skills
+    definition_uri: https://w3id.org/sierra-moxon/about-me/skills
+    description: Individual skills within a category.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:skills
+    owner: SkillGroup
+    domain_of:
+    - SkillGroup
+    range: string
+    multivalued: true
+    inlined_as_list: true
+  cV__profile:
+    name: cV__profile
+    description: The header block with name, title, tagline, summary, and links.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:profile
+    alias: profile
+    owner: CV
+    domain_of:
+    - CV
+    range: Profile
+    required: true
+    inlined: true
+    inlined_as_list: true
+  cV__positions:
+    name: cV__positions
+    description: Employment history, most recent first.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:positions
+    alias: positions
+    owner: CV
+    domain_of:
+    - CV
+    range: Position
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__leadership:
+    name: cV__leadership
+    description: Leadership, supervisory, and community-governance roles.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:leadership
+    alias: leadership
+    owner: CV
+    domain_of:
+    - CV
+    range: Leadership
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__grants:
+    name: cV__grants
+    description: Grants and funded programs (grantsmanship / PI roles).
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:grants
+    alias: grants
+    owner: CV
+    domain_of:
+    - CV
+    range: Grant
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__education:
+    name: cV__education
+    description: Degrees and formal training.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:education
+    alias: education
+    owner: CV
+    domain_of:
+    - CV
+    range: Education
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__projects:
+    name: cV__projects
+    description: Key projects and the role held in each.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:projects
+    alias: projects
+    owner: CV
+    domain_of:
+    - CV
+    range: Project
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__skill_groups:
+    name: cV__skill_groups
+    description: Skills organized by category.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:skill_groups
+    alias: skill_groups
+    owner: CV
+    domain_of:
+    - CV
+    range: SkillGroup
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__publications:
+    name: cV__publications
+    description: Selected publications (curated highlights).
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:publications
+    alias: publications
+    owner: CV
+    domain_of:
+    - CV
+    range: Publication
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__teaching:
+    name: cV__teaching
+    description: Teaching, tutorials, workshops, and courses.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:teaching
+    alias: teaching
+    owner: CV
+    domain_of:
+    - CV
+    range: Teaching
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cV__talks:
+    name: cV__talks
+    description: Selected invited talks and presentations.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slot_uri: about_me:talks
+    alias: talks
+    owner: CV
+    domain_of:
+    - CV
+    range: Talk
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  Profile_name:
+    name: Profile_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: A human-readable name for a thing.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Profile
+    slot_uri: schema:name
+    alias: name
+    owner: Profile
+    domain_of:
+    - Profile
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Profile_title:
+    name: Profile_title
+    definition_uri: https://w3id.org/sierra-moxon/about-me/title
+    description: A professional title, e.g. "Research Software Engineer".
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: title
+    domain: Profile
+    slot_uri: about_me:title
+    alias: title
+    owner: Profile
+    domain_of:
+    - Profile
+    is_usage_slot: true
+    usage_slot_name: title
+    range: string
+    required: true
+  Position_role:
+    name: Position_role
+    definition_uri: https://w3id.org/sierra-moxon/about-me/role
+    description: The role or job title held.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: role
+    domain: Position
+    slot_uri: about_me:role
+    alias: role
+    owner: Position
+    domain_of:
+    - Position
+    is_usage_slot: true
+    usage_slot_name: role
+    range: string
+    required: true
+  Position_organization:
+    name: Position_organization
+    definition_uri: https://w3id.org/sierra-moxon/about-me/organization
+    description: The employing or hosting organization.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: organization
+    domain: Position
+    slot_uri: about_me:organization
+    alias: organization
+    owner: Position
+    domain_of:
+    - Position
+    is_usage_slot: true
+    usage_slot_name: organization
+    range: string
+    required: true
+  Position_start_year:
+    name: Position_start_year
+    definition_uri: https://w3id.org/sierra-moxon/about-me/start_year
+    description: The year a role or activity began.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: start_year
+    domain: Position
+    slot_uri: about_me:start_year
+    alias: start_year
+    owner: Position
+    domain_of:
+    - Position
+    is_usage_slot: true
+    usage_slot_name: start_year
+    range: integer
+    required: true
+  Leadership_role:
+    name: Leadership_role
+    definition_uri: https://w3id.org/sierra-moxon/about-me/role
+    description: The role or job title held.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: role
+    domain: Leadership
+    slot_uri: about_me:role
+    alias: role
+    owner: Leadership
+    domain_of:
+    - Leadership
+    is_usage_slot: true
+    usage_slot_name: role
+    range: string
+    required: true
+  Grant_name:
+    name: Grant_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: A human-readable name for a thing.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Grant
+    slot_uri: schema:name
+    alias: name
+    owner: Grant
+    domain_of:
+    - Grant
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Grant_role:
+    name: Grant_role
+    definition_uri: https://w3id.org/sierra-moxon/about-me/role
+    description: The role or job title held.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: role
+    domain: Grant
+    slot_uri: about_me:role
+    alias: role
+    owner: Grant
+    domain_of:
+    - Grant
+    is_usage_slot: true
+    usage_slot_name: role
+    range: string
+    required: true
+  Education_institution:
+    name: Education_institution
+    definition_uri: https://w3id.org/sierra-moxon/about-me/institution
+    description: The school or institution attended.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: institution
+    domain: Education
+    slot_uri: about_me:institution
+    alias: institution
+    owner: Education
+    domain_of:
+    - Education
+    is_usage_slot: true
+    usage_slot_name: institution
+    range: string
+    required: true
+  Project_name:
+    name: Project_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: A human-readable name for a thing.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Project
+    slot_uri: schema:name
+    alias: name
+    owner: Project
+    domain_of:
+    - Project
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Publication_name:
+    name: Publication_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: The title of the publication.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Publication
+    slot_uri: schema:name
+    alias: name
+    owner: Publication
+    domain_of:
+    - Publication
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Talk_name:
+    name: Talk_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: The title of the talk.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Talk
+    slot_uri: schema:name
+    alias: name
+    owner: Talk
+    domain_of:
+    - Talk
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  Teaching_name:
+    name: Teaching_name
+    definition_uri: https://w3id.org/sierra-moxon/about-me/name
+    description: The title of the teaching activity.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:name
+    is_a: name
+    domain: Teaching
+    slot_uri: schema:name
+    alias: name
+    owner: Teaching
+    domain_of:
+    - Teaching
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  SkillGroup_category:
+    name: SkillGroup_category
+    definition_uri: https://w3id.org/sierra-moxon/about-me/category
+    description: The name of a skill category.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: category
+    domain: SkillGroup
+    slot_uri: about_me:category
+    alias: category
+    owner: SkillGroup
+    domain_of:
+    - SkillGroup
+    is_usage_slot: true
+    usage_slot_name: category
+    range: string
+    required: true
+  SkillGroup_skills:
+    name: SkillGroup_skills
+    definition_uri: https://w3id.org/sierra-moxon/about-me/skills
+    description: Individual skills within a category.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: skills
+    domain: SkillGroup
+    slot_uri: about_me:skills
+    alias: skills
+    owner: SkillGroup
+    domain_of:
+    - SkillGroup
+    is_usage_slot: true
+    usage_slot_name: skills
+    range: string
+    required: true
+    multivalued: true
+    inlined_as_list: true
+classes:
+  NamedThing:
+    name: NamedThing
+    definition_uri: https://w3id.org/sierra-moxon/about-me/NamedThing
+    description: A generic grouping for any identifiable entity.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    mappings:
+    - schema:Thing
+    abstract: true
+    slots:
+    - name
+    - description
+    class_uri: schema:Thing
+  CV:
+    name: CV
+    definition_uri: https://w3id.org/sierra-moxon/about-me/CV
+    description: The top-level container for a career profile. Holds the profile block
+      and the ordered collections that make up the CV.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slots:
+    - cV__profile
+    - cV__positions
+    - cV__leadership
+    - cV__grants
+    - cV__education
+    - cV__projects
+    - cV__skill_groups
+    - cV__publications
+    - cV__teaching
+    - cV__talks
+    attributes:
+      profile:
+        name: profile
+        description: The header block with name, title, tagline, summary, and links.
+        range: Profile
+        required: true
+        inlined: true
+      positions:
+        name: positions
+        description: Employment history, most recent first.
+        range: Position
+        multivalued: true
+        inlined_as_list: true
+      leadership:
+        name: leadership
+        description: Leadership, supervisory, and community-governance roles.
+        range: Leadership
+        multivalued: true
+        inlined_as_list: true
+      grants:
+        name: grants
+        description: Grants and funded programs (grantsmanship / PI roles).
+        range: Grant
+        multivalued: true
+        inlined_as_list: true
+      education:
+        name: education
+        description: Degrees and formal training.
+        range: Education
+        multivalued: true
+        inlined_as_list: true
+      projects:
+        name: projects
+        description: Key projects and the role held in each.
+        range: Project
+        multivalued: true
+        inlined_as_list: true
+      skill_groups:
+        name: skill_groups
+        description: Skills organized by category.
+        range: SkillGroup
+        multivalued: true
+        inlined_as_list: true
+      publications:
+        name: publications
+        description: Selected publications (curated highlights).
+        range: Publication
+        multivalued: true
+        inlined_as_list: true
+      teaching:
+        name: teaching
+        description: Teaching, tutorials, workshops, and courses.
+        range: Teaching
+        multivalued: true
+        inlined_as_list: true
+      talks:
+        name: talks
+        description: Selected invited talks and presentations.
+        range: Talk
+        multivalued: true
+        inlined_as_list: true
+    class_uri: about_me:CV
+    tree_root: true
+  Profile:
+    name: Profile
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Profile
+    description: The identity and summary shown at the top of the CV, plus professional
+      links.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slots:
+    - Profile_name
+    - Profile_title
+    - tagline
+    - summary
+    - github
+    - orcid
+    - linkedin
+    - mybibliography
+    slot_usage:
+      name:
+        name: name
+        required: true
+      title:
+        name: title
+        required: true
+    class_uri: about_me:Profile
+  Position:
+    name: Position
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Position
+    description: A single role held at an organization.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - name
+    - description
+    - Position_role
+    - Position_organization
+    - location
+    - Position_start_year
+    - end_year
+    - highlights
+    slot_usage:
+      role:
+        name: role
+        required: true
+      organization:
+        name: organization
+        required: true
+      start_year:
+        name: start_year
+        required: true
+    class_uri: about_me:Position
+  Leadership:
+    name: Leadership
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Leadership
+    description: A leadership, supervisory, or community-governance role. Uses the
+      inherited name slot for the body or team led, and description for the scope
+      of the role.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - name
+    - description
+    - Leadership_role
+    - organization
+    - start_year
+    - end_year
+    slot_usage:
+      role:
+        name: role
+        required: true
+    class_uri: about_me:Leadership
+  Grant:
+    name: Grant
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Grant
+    description: A grant or funded program and the role held on it. Uses the inherited
+      name slot for the grant/program title.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - description
+    - Grant_role
+    - funder
+    - award_id
+    - start_year
+    - end_year
+    - url
+    - Grant_name
+    slot_usage:
+      name:
+        name: name
+        required: true
+      role:
+        name: role
+        required: true
+    class_uri: about_me:Grant
+  Education:
+    name: Education
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Education
+    description: A degree or period of formal training at an institution.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - name
+    - description
+    - Education_institution
+    - degree
+    - field
+    - year
+    slot_usage:
+      institution:
+        name: institution
+        required: true
+    class_uri: about_me:Education
+  Project:
+    name: Project
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Project
+    description: A project or program and the role held in it. Uses the inherited
+      name and description slots for the project name and summary.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - description
+    - role
+    - url
+    - repo
+    - paper
+    - tags
+    - Project_name
+    slot_usage:
+      name:
+        name: name
+        required: true
+    class_uri: about_me:Project
+  Publication:
+    name: Publication
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Publication
+    description: A publication. Uses the inherited name slot for the title.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - description
+    - authors
+    - venue
+    - year
+    - doi
+    - author_role
+    - url
+    - Publication_name
+    slot_usage:
+      name:
+        name: name
+        description: The title of the publication.
+        required: true
+    class_uri: about_me:Publication
+  Talk:
+    name: Talk
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Talk
+    description: An invited talk, tutorial, or workshop. Uses the inherited name slot
+      for the title.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - description
+    - venue
+    - year
+    - url
+    - Talk_name
+    slot_usage:
+      name:
+        name: name
+        description: The title of the talk.
+        required: true
+    class_uri: about_me:Talk
+  Teaching:
+    name: Teaching
+    definition_uri: https://w3id.org/sierra-moxon/about-me/Teaching
+    description: "A teaching activity \u2014 a tutorial, workshop, course, or lecture.\
+      \ Uses the inherited name slot for the title."
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    is_a: NamedThing
+    slots:
+    - description
+    - format
+    - venue
+    - year
+    - url
+    - Teaching_name
+    slot_usage:
+      name:
+        name: name
+        description: The title of the teaching activity.
+        required: true
+    class_uri: about_me:Teaching
+  SkillGroup:
+    name: SkillGroup
+    definition_uri: https://w3id.org/sierra-moxon/about-me/SkillGroup
+    description: A named category of skills.
+    from_schema: https://w3id.org/sierra-moxon/about-me
+    slots:
+    - SkillGroup_category
+    - SkillGroup_skills
+    slot_usage:
+      category:
+        name: category
+        required: true
+      skills:
+        name: skills
+        required: true
+    class_uri: about_me:SkillGroup
+metamodel_version: 1.11.0
+source_file: about_me.yaml
+source_file_date: '2026-07-09T15:49:53'
+source_file_size: 9339
+generation_date: '2026-07-09T16:09:02'
+

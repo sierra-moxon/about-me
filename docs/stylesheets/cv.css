@@ -1,0 +1,218 @@
+/* CV styling inspired by a classic two-column resume template:
+   boxed letter-spaced header, gold accent rules, sidebar + main columns. */
+
+/* --- Palette ------------------------------------------------------------ */
+:root {
+  --cv-accent: #c3a15f;          /* gold rule / border color */
+  --cv-accent-strong: #a9853f;   /* darker gold for text & links */
+  --cv-heading: #3f4652;         /* section heading grey */
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: var(--cv-accent-strong);
+}
+
+[data-md-color-scheme="slate"] {
+  --cv-accent: #d4b878;
+  --cv-accent-strong: #d4b878;
+  --cv-heading: #e3e6eb;
+  --md-typeset-a-color: var(--cv-accent);
+}
+
+/* --- Header block (boxed name plate) ------------------------------------ */
+.cv-header {
+  border: 1px solid var(--cv-accent);
+  padding: 2rem 1rem 1.7rem;
+  margin: 0.5rem 0 1rem;
+  text-align: center;
+}
+
+.md-typeset .cv-header h1 {
+  margin: 0 0 0.6rem;
+  font-weight: 300;
+  font-size: 2.1rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  /* compensate visually for trailing letter-spacing */
+  margin-right: -0.32em;
+}
+
+.cv-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+  margin-right: -0.28em;
+}
+
+/* --- Contact bar --------------------------------------------------------- */
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 2rem;
+  margin: 0 0 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.cv-contact a {
+  font-weight: 600;
+}
+
+/* --- Two-column layout --------------------------------------------------- */
+.cv-grid {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 0 2.4rem;
+}
+
+.cv-main {
+  border-left: 1px solid var(--md-default-fg-color--lightest);
+  padding-left: 2.4rem;
+}
+
+@media screen and (max-width: 66em) {
+  .cv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-main {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* --- Section headings (letter-spaced caps with gold rule) ---------------- */
+.md-typeset .cv-grid h2 {
+  margin: 1.8rem 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cv-heading);
+  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 0.45rem;
+}
+
+.md-typeset .cv-grid h2:first-child {
+  margin-top: 0.4rem;
+}
+
+/* --- Entry headings (job title / project) -------------------------------- */
+.md-typeset .cv-grid h3 {
+  margin: 1.5rem 0 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cv-heading);
+}
+
+/* Meta line: company | dates · location */
+.cv-meta {
+  margin: 0.05rem 0 0.45rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+/* --- Sidebar -------------------------------------------------------------- */
+.cv-side {
+  font-size: 0.74rem;
+}
+
+.md-typeset .cv-side h3 {
+  margin: 1rem 0 0.05rem;
+  font-size: 0.74rem;
+}
+
+.md-typeset .cv-side ul {
+  margin: 0.3rem 0 0.8rem;
+}
+
+.md-typeset .cv-side ul li {
+  margin-bottom: 0.15rem;
+}
+
+/* "// GROUP" labels within Skills, like the template */
+.cv-skill-group {
+  margin: 0.9rem 0 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cv-heading);
+}
+
+/* "Full list →" links */
+.cv-more {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.74rem;
+}
+
+.cv-more a {
+  font-weight: 700;
+}
+
+/* --- Main column ---------------------------------------------------------- */
+.cv-main {
+  font-size: 0.78rem;
+}
+
+.md-typeset .cv-main ul li {
+  margin-bottom: 0.2rem;
+}
+
+/* --- Tag / skill chips ---------------------------------------------------- */
+.cv-tags {
+  margin: 0.35rem 0 0;
+  line-height: 2;
+}
+
+.cv-tag {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  margin: 0 0.3rem 0.3rem 0;
+  border: 1px solid var(--cv-accent);
+  border-radius: 1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cv-accent-strong);
+  background: none;
+}
+
+/* --- Print-friendliness --------------------------------------------------- */
+@media print {
+  .md-header,
+  .md-sidebar,
+  .md-footer,
+  .md-tabs,
+  .md-content__button {
+    display: none !important;
+  }
+
+  .md-main__inner,
+  .md-content {
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .cv-grid {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .cv-tag {
+    border: 1px solid #999;
+    background: none !important;
+    color: #000 !important;
+  }
+}
